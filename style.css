@@ -379,6 +379,15 @@ body {
     color: #69758b;
     word-break: break-word;
     min-height: 125px;
+    max-height: 240px;
+    overflow-y: auto;
+    position: relative;
+    white-space: pre-wrap;
+}
+
+.passage span.newline::before {
+    content: "↵";
+    opacity: 0.6;
 }
 
 .passage span.correct {
