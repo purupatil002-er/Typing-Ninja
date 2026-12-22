@@ -1,15 +1,15 @@
 const passages = [
-    "In today's fast-moving digital world, technology has become an essential part of our everyday lives. From online banking to artificial intelligence, almost everything depends on computers, networks, and software applications. A programmer must not only write code but also understand logic, solve problems, and think creatively. Imagine a situation where a computer system suddenly displays the message "ERROR 404: PAGE NOT FOUND!" during an important presentation. Would you panic, or would you calmly investigate the problem?
+    `In today's fast-moving digital world, technology has become an essential part of our everyday lives. From online banking to artificial intelligence, almost everything depends on computers, networks, and software applications. A programmer must not only write code but also understand logic, solve problems, and think creatively. Imagine a situation where a computer system suddenly displays the message "ERROR 404: PAGE NOT FOUND!" during an important presentation. Would you panic, or would you calmly investigate the problem?
 
 A successful developer knows that even a tiny mistake can create a major issue. For example, changing x = 10 to x == 10 may completely change the meaning of a program. Similarly, a missing semicolon, incorrect bracket, or misplaced quotation mark can stop an application from working correctly. In programming, attention to detail is just as important as knowledge.
 
 During a coding competition, participants may face unexpected challenges. One team might solve 15 questions in 20 minutes, while another team may solve only 10 questions but achieve 100% accuracy. Which team deserves to win? The answer depends on the competition rules, but accuracy, consistency, and smart decision-making should never be ignored.
 
-Let's consider a simple example: a shopping application displays the following bill — Product A: ₹249.50, Product B: ₹399.00, and Product C: ₹150.75. The total amount should be ₹799.25. However, due to a calculation error, the application shows ₹7,992.50! A small decimal-point mistake has created a huge difference. This is why every developer must test their applications before releasing them to the public.
+Let's consider a simple example: a shopping application displays the following bill - Product A: Rs. 249.50, Product B: Rs. 399.00, and Product C: Rs. 150.75. The total amount should be Rs. 799.25. However, due to a calculation error, the application shows Rs. 7,992.50! A small decimal-point mistake has created a huge difference. This is why every developer must test their applications before releasing them to the public.
 
 Cybersecurity is another important part of the digital world. Never share your password, OTP, or personal information with unknown people. A strong password should contain uppercase letters, lowercase letters, numbers, and special characters such as @, #, $, and !. For example, Tech@2027#Ninja is more complex than password123.
 
-Finally, remember these five rules: stay focused, read instructions carefully, avoid unnecessary mistakes, manage your time wisely, and never give up when a problem seems difficult. Whether you are a beginner or an experienced programmer, every challenge is an opportunity to improve your skills. Technology changes every day, but the importance of discipline, patience, and accuracy remains the same. Your speed makes you competitive, but your accuracy makes you a winner!"
+Finally, remember these five rules: stay focused, read instructions carefully, avoid unnecessary mistakes, manage your time wisely, and never give up when a problem seems difficult. Whether you are a beginner or an experienced programmer, every challenge is an opportunity to improve your skills. Technology changes every day, but the importance of discipline, patience, and accuracy remains the same. Your speed makes you competitive, but your accuracy makes you a winner!`
 ];
 
 const $ = id => document.getElementById(id);
@@ -53,6 +53,7 @@ function renderPassage() {
     [...passage].forEach((character, index) => {
         const span = document.createElement("span");
         span.textContent = character;
+        if (character === "\n") span.classList.add("newline");
         if (index === 0) span.classList.add("current");
         passageElement.appendChild(span);
     });
@@ -70,6 +71,7 @@ function startGame() {
     }
 
     clearInterval(timerInterval);
+    $("formError").textContent = "";
 
     player = { name, year, branch };
     passage = getRandomPassage();
@@ -92,6 +94,7 @@ function startGame() {
     timerElement.textContent = timeLeft;
     renderPassage();
     updateStats();
+    passageElement.scrollTop = 0;
 
     $("restartBtn").textContent = "RESTART CHALLENGE ↻";
 
@@ -124,8 +127,13 @@ function startTimer() {
     }, 100);
 }
 
+// Phone keyboards insert curly quotes; count them as straight quotes
+function getTyped() {
+    return typingInput.value.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+}
+
 function calculateStats() {
-    const typed = typingInput.value;
+    const typed = getTyped();
     let correct = 0;
     let errors = 0;
 
@@ -138,8 +146,8 @@ function calculateStats() {
     }
 
     const elapsed = startTime
-        ? Math.max(1, (Date.now() - startTime) / 60000)
-        : 1 / 60;
+        ? Math.min(1, Math.max(5 / 60, (Date.now() - startTime) / 60000))
+        : 1;
 
     const wpm = Math.round((correct / 5) / elapsed);
 
@@ -180,7 +188,7 @@ function updateStats() {
         span.classList.remove("correct", "incorrect", "current");
 
         if (index < stats.typed) {
-            if (typingInput.value[index] === passage[index]) {
+            if (getTyped()[index] === passage[index]) {
                 span.classList.add("correct");
             } else {
                 span.classList.add("incorrect");
@@ -195,10 +203,9 @@ function updateStats() {
     const current = passageElement.querySelector(".current");
 
     if (current) {
-        current.scrollIntoView({
-            block: "nearest",
-            behavior: "smooth"
-        });
+        // scroll only the passage box, never the whole page
+        passageElement.scrollTop =
+            current.offsetTop - passageElement.clientHeight / 3;
     }
 }
 
