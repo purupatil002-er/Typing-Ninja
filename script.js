@@ -1,15 +1,15 @@
 const passages = [
-    "Technology is changing the world every day. Students must learn new skills, explore creative ideas and develop solutions that can make life easier for everyone.",
+    "In today's fast-moving digital world, technology has become an essential part of our everyday lives. From online banking to artificial intelligence, almost everything depends on computers, networks, and software applications. A programmer must not only write code but also understand logic, solve problems, and think creatively. Imagine a situation where a computer system suddenly displays the message "ERROR 404: PAGE NOT FOUND!" during an important presentation. Would you panic, or would you calmly investigate the problem?
 
-    "Success comes from practice, patience and determination. Every small improvement brings us closer to our goals. Never stop learning and never stop trying.",
+A successful developer knows that even a tiny mistake can create a major issue. For example, changing x = 10 to x == 10 may completely change the meaning of a program. Similarly, a missing semicolon, incorrect bracket, or misplaced quotation mark can stop an application from working correctly. In programming, attention to detail is just as important as knowledge.
 
-    "Computer science is not only about writing code. It is about solving problems, thinking logically and creating useful applications for the real world.",
+During a coding competition, participants may face unexpected challenges. One team might solve 15 questions in 20 minutes, while another team may solve only 10 questions but achieve 100% accuracy. Which team deserves to win? The answer depends on the competition rules, but accuracy, consistency, and smart decision-making should never be ignored.
 
-    "Innovation begins with a simple idea. Great inventions are created when people observe problems, ask questions and work together to find better solutions.",
+Let's consider a simple example: a shopping application displays the following bill — Product A: ₹249.50, Product B: ₹399.00, and Product C: ₹150.75. The total amount should be ₹799.25. However, due to a calculation error, the application shows ₹7,992.50! A small decimal-point mistake has created a huge difference. This is why every developer must test their applications before releasing them to the public.
 
-    "The future belongs to people who are willing to learn, adapt and experiment. Technology gives us powerful tools to build a smarter and better world.",
+Cybersecurity is another important part of the digital world. Never share your password, OTP, or personal information with unknown people. A strong password should contain uppercase letters, lowercase letters, numbers, and special characters such as @, #, $, and !. For example, Tech@2027#Ninja is more complex than password123.
 
-    "Programming teaches us how to think clearly and solve complex problems. A good programmer focuses not only on writing code but also on creating meaningful solutions."
+Finally, remember these five rules: stay focused, read instructions carefully, avoid unnecessary mistakes, manage your time wisely, and never give up when a problem seems difficult. Whether you are a beginner or an experienced programmer, every challenge is an opportunity to improve your skills. Technology changes every day, but the importance of discipline, patience, and accuracy remains the same. Your speed makes you competitive, but your accuracy makes you a winner!"
 ];
 
 const $ = id => document.getElementById(id);
