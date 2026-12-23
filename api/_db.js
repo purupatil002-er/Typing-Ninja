@@ -1,15 +1,25 @@
-// Upstash Redis through its REST API (no packages needed)
-const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Firebase Realtime Database
+const { initializeApp, getApps, cert } = require("firebase-admin/app");
+const { getDatabase } = require("firebase-admin/database");
 
-module.exports = async command => {
-       if (!key || !url) throw new Error("Missing: " + (key ? "" : "FIREBASE_SERVICE_ACCOUNT ") + (url ? "" : "FIREBASE_DATABASE_URL"));
-    const response = await fetch(url, {
-        method: "POST",
-        headers: { Authorization: "Bearer " + token },
-        body: JSON.stringify(command)
-    });
-    const data = await response.json();
-    if (data.error) throw new Error(data.error);
-    return data.result;
+function database() {
+    const key = process.env.FIREBASE_SERVICE_ACCOUNT;
+    const url = process.env.FIREBASE_DATABASE_URL;
+    if (!key || !url) {
+        throw new Error("Missing: " + (key ? "" : "FIREBASE_SERVICE_ACCOUNT ") + (url ? "" : "FIREBASE_DATABASE_URL"));
+    }
+    if (!getApps().length) {
+        initializeApp({ credential: cert(JSON.parse(key)), databaseURL: url });
+    }
+    return getDatabase();
+}
+
+module.exports = async ([command, table, id, value]) => {
+    if (command === "HSET") {
+        const safeId = id.replace(/[.#$\/\[\]]/g, "");
+        await database().ref(table + "/" + safeId).set(value);
+        return 1;
+    }
+    const snapshot = await database().ref(table).get();
+    return Object.entries(snapshot.val() || {}).flat();
 };
